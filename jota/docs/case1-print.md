@@ -263,7 +263,7 @@ cell, overhangs, islands). Span pair re-exported with the ribs.
 
 ## Pala Note case V1.0, read 2026-09-23
 
-Owner's download at `~/Desktop/027 Pala Note` (personal-use licence: no
+Owner's download at `/data/code/iot/027-pala-note` (personal-use licence: no
 redistribution, modifications for personal use allowed; nothing from it
 goes in this repo). Same Waveshare board; Pala's `config.h` confirms
 `BAT_ADC_PIN 4`. Guide: 0.2 mm layers, no supports, PETG recommended,
@@ -275,7 +275,7 @@ below it at the corners only, 2.0 thick, 0.10 drawn gap to the corner
 block, 0.1 lip; back corner blocks rise 2.2 above the seam. So it is a
 corner friction fit that depends on print growth — hand-fitted by design.
 Back floor is solid (no header slot). Battery 602530. A corner coupon cut
-from Pala's unmodified STEP is at `~/Desktop/027 Pala Note/coupons/` for
+from Pala's unmodified STEP is at `/data/code/iot/027-pala-note/coupons/` for
 an A/B against concept D on the A1 mini.
 
 ## Pala case printed, 2026-09-23
@@ -292,5 +292,5 @@ Using Pala's case for the MVP. First defect: its printed buttons are too
 short for our Touch V2 board — the stem does not reach the switch and the
 button is not held once the case is closed. Pala's button: 7.0 x 4.8 flange
 2.3 thick inside the wall, 4.8 square cap through a 2.25 wall, 1.2 proud.
-Ladder exported to `~/Desktop/027 Pala Note/coupons/button_plus{050..200}`
+Ladder exported to `/data/code/iot/027-pala-note/coupons/button_plus{050..200}`
 (flange face extended inward 0.5/1.0/1.5/2.0, notch count = step).

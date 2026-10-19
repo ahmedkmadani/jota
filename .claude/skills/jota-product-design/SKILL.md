@@ -15,7 +15,7 @@ cannot be traced to something on that page, it is decoration.
 ## The pipeline — never skip a step
 
 ```bash
-cd /home/ahmedk/Desktop/3d-printer-projects
+cd /data/code/iot/3d-printer-projects
 .venv/bin/python jota/src/validate.py     # MUST pass before exporting
 .venv/bin/python jota/src/export.py       # -> models/stl, models/step, .3mf
 .venv/bin/python jota/src/render.py       # -> renders/*.png
