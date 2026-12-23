@@ -23,11 +23,16 @@ official vendor examples and our own work. Nothing is copied.
 
 ## Three parts
 
+**Enclosure for now: Pala Note's case V1.0**, printed unmodified (it clicked
+and held on the A1 mini, 2026-09-23). The files are at
+`/data/code/thulathi/pala-note`, outside this repo: personal-use licence, never
+commit them. Our own enclosure CAD is shelved in `enclosure-archive/`.
+
 | Path | What | Toolchain |
 |---|---|---|
-| `jota/` (`src/`, `models/`, `renders/`) | enclosure — parametric CAD | Python + build123d, shared `.venv` at repo root |
-| `jota/firmware/` | device — e-paper UI, BLE link | PlatformIO / Arduino-ESP32 |
-| `jota/app/` | phone — Flutter companion | Flutter (at `~/dev/flutter/bin`, **not on PATH**) |
+| `enclosure-archive/` (`src/`, `models/`, `renders/`) | shelved — our own parametric case | Python + build123d, `.venv` at repo root |
+| `firmware/` | device — e-paper UI, BLE link | PlatformIO / Arduino-ESP32 |
+| `app/` | phone — Flutter companion | Flutter (at `~/dev/flutter/bin`, **not on PATH**) |
 
 ## The architecture decision that shapes everything
 
@@ -45,34 +50,34 @@ Consequences, all deliberate:
 - The **raw WAV stays on the SD card** as the archive; only the compressed copy
   is ever transmitted, so compression never touches the master
 
-The BLE contract is **`jota/firmware/docs/ble-service.md`**. It is the single
+The BLE contract is **`firmware/docs/ble-service.md`**. It is the single
 source of truth for both sides — the firmware implements it, the app is written
 against it. Change it deliberately and update both.
 
 ## Build and run
 
 ```bash
-# CAD (from repo root)
-python3 -m venv .venv && pip install -r requirements.txt
-.venv/bin/python jota/src/validate.py     # must pass before exporting
-.venv/bin/python jota/src/export.py       # -> models/stl, models/step, .3mf
-.venv/bin/python jota/src/render.py       # -> renders/*.png
+# Shelved CAD (from repo root)
+python3 -m venv .venv && pip install -r enclosure-archive/requirements.txt
+.venv/bin/python enclosure-archive/src/validate.py     # must pass before exporting
+.venv/bin/python enclosure-archive/src/export.py       # -> models/stl, models/step, .3mf
+.venv/bin/python enclosure-archive/src/render.py       # -> renders/*.png
 
 # Firmware
-cd jota/firmware && pio run                       # build
+cd firmware && pio run                       # build
 pio run --target upload --upload-port /dev/ttyACM0
 tools/ui_preview/build.sh                 # render every screen to PNG, no flashing
 
 # App
 export PATH="$PATH:$HOME/dev/flutter/bin"
-cd jota/app
+cd app
 flutter run -d chrome -t lib/main_preview.dart    # UI preview, fakes, no BLE
 flutter test && flutter analyze
 ```
 
 ## Current state — what is real, what is not
 
-**Real:** the enclosure (validated, exported); the firmware UI, navigation,
+**Real:** the shelved enclosure (validated, exported; not the one in use); the firmware UI, navigation,
 button HAL and e-paper refresh policy; the ADPCM encoder; the note store with
 byte-range serving, CRC and resume; the whole BLE service; the Flutter app
 (analyses clean, 27 tests pass).
@@ -105,7 +110,7 @@ disarms it.
 `NNNN.wav` (raw archive) and `NNNN.ima` (ADPCM copy) under `/sdcard/jota` on
 a background task; the note store indexes them on the card and serves the
 `.ima` to the phone. The codec is driven by Espressif's Apache-licensed
-`esp_codec_dev`, vendored in `jota/firmware/src/vendor` — the same component
+`esp_codec_dev`, vendored in `firmware/src/vendor` — the same component
 Pala and Waveshare use; their `codec_board` wrapper is not used because it
 needs IDF 5. The synthetic notes are gone. The card must be FAT32: this
 core's FAT driver has exFAT off, and a card over 32 GB ships exFAT.
@@ -181,7 +186,7 @@ while notes sat on the device.
   2026-09-23). Waveshare's BSP drives it LOW for "audio on", HIGH for off, so
   it gates the speaker side; we hold it HIGH until the device plays sound.
 - Pin map is verified against `waveshareteam/ESP32-S3-ePaper-1.54`, not guessed.
-  It is tabulated in `jota/firmware/README.md`. It is **not complete**: it
+  It is tabulated in `firmware/README.md`. It is **not complete**: it
   missed the `ADC GP4` battery sense that Waveshare prints on the board's own
   back label.
 - **The stock 2×6 female header must be desoldered before the board will fit
@@ -209,7 +214,7 @@ whole chrome. Fonts are named by role (`label/reading/figure/display/prose`),
 never by size — naming them by metric is what let the same datum render at two
 different sizes on adjacent screens.
 
-**CAD:** every dimension is a named constant in `jota/src/params.py`.
+**CAD:** every dimension is a named constant in `enclosure-archive/src/params.py`.
 `validate.py` must pass before `export.py`. Unverified numbers are marked
 `# GUESS:` and listed in the enclosure README.
 
@@ -233,8 +238,8 @@ state the defect and the evidence.
 
 ## History
 
-- `jota/docs/plan-phase1-ui.md` — the approved phase-1 plan (design-first)
-- `jota/docs/decisions.md` — the architecture forks and why they went that way
-- `jota/docs/claude_code_prompt.md` — the original enclosure brief
-- `jota/docs/market-research/` — what else exists (Aug 2026) and where Jota
+- `docs/plan-phase1-ui.md` — the approved phase-1 plan (design-first)
+- `docs/decisions.md` — the architecture forks and why they went that way
+- `enclosure-archive/docs/claude_code_prompt.md` — the original enclosure brief
+- `docs/market-research/` — what else exists (Aug 2026) and where Jota
   differs; includes a STT bake-off finding that questions the Google choice

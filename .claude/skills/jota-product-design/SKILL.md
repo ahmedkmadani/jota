@@ -1,6 +1,6 @@
 ---
 name: jota-product-design
-description: Design and change Jota as a physical product — the 3D-printed enclosure, how it feels in the hand, how it prints, and how the case relates to the device UI. Use whenever the work touches jota/src (build123d CAD), the enclosure, part fit, printability, the button, the e-paper window, the battery, or a new board revision. Also use when judging whether a change to the case is worth making.
+description: Design and change Jota as a physical product — the 3D-printed enclosure, how it feels in the hand, how it prints, and how the case relates to the device UI. Use whenever the work touches enclosure-archive/src (build123d CAD), the enclosure, part fit, printability, the button, the e-paper window, the battery, or a new board revision. Also use when judging whether a change to the case is worth making.
 ---
 
 # Jota as an object
@@ -9,16 +9,16 @@ Jota is a pocket voice recorder: press once, speak, press again. The case
 exists to make one button findable without looking, hold a 1.54" e-paper panel
 where you can read it, and survive being in a pocket with keys.
 
-Read `jota/docs/problem.md` before proposing anything. If a change to the case
+Read `docs/problem.md` before proposing anything. If a change to the case
 cannot be traced to something on that page, it is decoration.
 
 ## The pipeline — never skip a step
 
 ```bash
-cd /data/code/iot/3d-printer-projects
-.venv/bin/python jota/src/validate.py     # MUST pass before exporting
-.venv/bin/python jota/src/export.py       # -> models/stl, models/step, .3mf
-.venv/bin/python jota/src/render.py       # -> renders/*.png
+cd /data/code/thulathi/jota
+.venv/bin/python enclosure-archive/src/validate.py     # MUST pass before exporting
+.venv/bin/python enclosure-archive/src/export.py       # -> models/stl, models/step, .3mf
+.venv/bin/python enclosure-archive/src/render.py       # -> renders/*.png
 ```
 
 `validate.py` is the gate, not a formality. Export without it and you can
@@ -27,7 +27,7 @@ discover.
 
 ## Where the numbers live
 
-Every dimension is a named constant in `jota/src/params.py`. Never write a
+Every dimension is a named constant in `enclosure-archive/src/params.py`. Never write a
 number into `base.py` or `lid.py` — a magic number there is a dimension nobody
 can find again.
 
@@ -49,7 +49,7 @@ change the marker and say what you measured it with.
   Three real defects got past it: flat 90° overhangs at the PCB seat, an
   86%-blocked speaker grille, and 0.1 mm skirt slivers a slicer flagged as
   floating regions. Adding those two checks is the highest-value work on the
-  CAD side — see `jota/docs/decisions.md`.
+  CAD side — see `docs/decisions.md`.
 - **PETG is required, not preferred.** The snap cantilevers bend normal to the
   layer planes, the weak direction, at 1.11% strain after redesign. PLA will
   crack.
@@ -72,7 +72,7 @@ change the marker and say what you measured it with.
 
 ## The physical design language
 
-It is the same language as the screens (`jota/docs/brand.md`), in plastic:
+It is the same language as the screens (`docs/brand.md`), in plastic:
 
 - It reads as a **pebble** — an 8 mm vertical corner radius is what does that.
   Protect it.
@@ -105,7 +105,7 @@ If a change is only defensible in a render, it is not yet true.
 `render.py` uses matplotlib, which sorts whole triangles by average depth. On
 interlocking geometry that ordering is simply wrong — the base painted over the
 lid and a closed case came out looking like an open tray. For product shots use
-the z-buffer renderer pattern in `jota/app/tool/` (per-pixel depth), and
+the z-buffer renderer pattern in `app/tool/` (per-pixel depth), and
 remember a picture is not a fit check: `validate.py` is.
 
 ## Board revision notes

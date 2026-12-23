@@ -9,7 +9,7 @@ __pycache__/
 *.local.env
 
 # compiled host-side preview binary — rebuilt by tools/ui_preview/build.sh
-jota/firmware/tools/ui_preview/build/
+firmware/tools/ui_preview/build/
 
 # reference case STL (Pala, personal-use licence) — local only
-jota/ref/
+enclosure-archive/ref/
